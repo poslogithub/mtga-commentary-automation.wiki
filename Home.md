@@ -70,10 +70,11 @@ Welcome to the mtga-commentary-automation wiki!
 * ` sent to graveyard `
   * { "text": `カード名`, "type": `hero/opponent` }
   * " sent to graveyard "
-  * `(理由)`
-    * (Sacrifice)
-    * (SBA_Damage)
-    * (SBA_UnattachedAura)
+  * `理由`
+    * "(Sacrifice)"
+    * "(SBA_Damage)"
+    * "(SBA_UnattachedAura)"
+    * "(SBA_ZeroToughness)"
       * SBAは状況起因処理（State-Based Action）の略
 * ` blocks `
   * { "text": `カード名`, "type": `hero/opponent` }
@@ -138,5 +139,7 @@ Welcome to the mtga-commentary-automation wiki!
 * 誘発型能力の誘発
 * 起動型能力の起動
 * 対象を取る呪文や能力の対象
+* 占術
+* 持ち時間の消費
 * トークン生成
-  * これはマジでログに出ていない可能性がある
+  * トークン生成はログに出ていない可能性がある
