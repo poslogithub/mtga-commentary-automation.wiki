@@ -25,8 +25,9 @@ Welcome to the mtga-commentary-automation wiki!
 配列。2番目の要素（文字列）が何かによって扱いを変える。
 
 * ` vs `
-** [ { "text": 自分のscreenName, "type": "hero" }, " vs ", { "text": 相手のscreenName, "type": "opponent" }
-* 
+  * [ { "text": 自分のscreenName, "type": "hero" }, " vs ", { "text": 相手のscreenName, "type": "opponent" }
+* `'s starting hand: `
+  * [ { "text": 自分のscreenName, "type": "hero" }, "'s starting hand: "
 
 ## match_complete
 
