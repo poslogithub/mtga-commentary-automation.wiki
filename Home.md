@@ -27,7 +27,7 @@ Welcome to the mtga-commentary-automation wiki!
 
 ### 要素数:1
 
-* -
+* 2番目の要素無し
   * { "text": "`N` / `screenName` Turn `M`", "type": "turn" }
     * `N`は自分と相手を合わせたターン数、<br />screenNameはアクティブプレイヤーの[[screenName]]、<br />`M`はアクティブプレイヤーのターン数
 
@@ -71,6 +71,8 @@ Welcome to the mtga-commentary-automation wiki!
   * " sent to graveyard "
   * `(理由)`
     * (SBA_Damage)
+    * (Sacrifice)
+      * 
 
 ### 要素数:4
 
@@ -90,7 +92,12 @@ Welcome to the mtga-commentary-automation wiki!
   * { "text": `カード名`, "type": "hero" }
   * ", "
   * 以下、カード名と", "を繰り返し
-* 
+
+### 備考
+
+* 便宜上JSONメッセージと呼んでいるが、厳密にはJSONではない。<br />文字列をダブルクォートではなくシングルクォートで囲っていたり、キー名をダブルクォートで囲ってなかったりする。
+  * MTGATracker側の修正候補です...
+* { "text": `カード名`, "type": `hero/opponent` } と言ったとき、typeはコントローラではなくオーナを指す。<br />例えば、初子さらいで奪った相手の帆凧の僧侶を相互破壊のコストとして生け贄に捧げた場合、<br />[ { "text": 帆凧の僧侶, "type": "opponent" }, " sent to graveyard ", "(Sacrifice)" ]<br />というメッセージを受け取る。
 
 ## match_complete
 
@@ -100,5 +107,6 @@ Welcome to the mtga-commentary-automation wiki!
 
 * 誘発型能力の誘発
 * 起動型能力の起動
+* 対象を取る呪文や能力の対象
 
 いずれも、MTGATracker側でログ解析に失敗している可能性がある。
