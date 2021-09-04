@@ -22,6 +22,12 @@ Welcome to the mtga-commentary-automation wiki!
 
 ## game_history_event
 
+配列。2番目の要素（文字列）が何かによって扱いを変える。
+
+* ` vs `
+** [ { "text": 自分のscreenName, "type": "hero" }, " vs ", { "text": 相手のscreenName, "type": "opponent" }
+* 
+
 ## match_complete
 
 マッチ終了の検知と、勝者のscreenName（game.winner）取得に使う。
