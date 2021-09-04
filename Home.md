@@ -33,9 +33,15 @@ Welcome to the mtga-commentary-automation wiki!
 
 ### 要素数:2
 
+* ` draws`
+  * { "text": `相手のscreenName`, "type": "opponent" }
+  * " draws"
 * ` resolves`
-  * { "text": `カード名`, "type": "`hero/opponent`" }
+  * { "text": `カード名`, "type": `hero/opponent` }
   * " resolves"
+* ` attacking`
+  * { "text": `カード名`, "type": `hero/opponent` }
+  * " attacking"
 
 ### 要素数:3
 
@@ -44,15 +50,39 @@ Welcome to the mtga-commentary-automation wiki!
   * " vs "
   * { "text": `相手のscreenName`, "type": "opponent" }
 * ` plays `
-  * { "text": `screenName`, "type": "`hero/opponent`" }
+  * { "text": `screenName`, "type": `hero/opponent` }
   * " plays "
-  * { "text": `カード名`, "type": "`hero/opponent`" }
+  * { "text": `カード名`, "type": `hero/opponent` }
 * ` casts `
-  * { "text": `screenName`, "type": "`hero/opponent`" }
+  * { "text": `screenName`, "type": `hero/opponent` }
   * " casts "
-  * { "text": `カード名`, "type": "`hero/opponent`" }
+  * { "text": `カード名`, "type": `hero/opponent` }
+* ` draws `
+  * { "text": `自分のscreenName`, "type": "hero" }
+  * " draws "
+  * { "text": `カード名`, "type": "hero" }
+* `'s life total changed `
+  * { "text": `screenName`, "type": `hero/opponent` }
+  * "'s life total changed "
+  * "`N` -> `M`"
+    * `N`は変更前のライフ総量、<br />`M`は変更前のライフ総量
+* ` sent to graveyard `
+  * { "text": `カード名`, "type": `hero/opponent` }
+  * " sent to graveyard "
+  * `(理由)`
+    * (SBA_Damage)
 
-### 要素数:4以上
+### 要素数:4
+
+* `'s `
+  * { "text": `カード名`, "type": `hero/opponent` }
+  * "'s "
+  * { "text": `ability`, "type": "ability", "hover": `マナコスト`}
+    * hoverは必須でない。
+  * " resolves"
+
+
+### 要素数:5以上
 
 * `'s starting hand: `
   * { "text": `自分のscreenName`, "type": "hero" }
@@ -65,3 +95,10 @@ Welcome to the mtga-commentary-automation wiki!
 ## match_complete
 
 マッチ終了の検知と、勝者のscreenName（game.winner）取得に使う。
+
+# MTGATrackerがWebSocketで送って**こない**JSONメッセージ一覧
+
+* 誘発型能力の誘発
+* 起動型能力の起動
+
+いずれも、MTGATracker側でログ解析に失敗している可能性がある。
