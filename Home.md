@@ -23,7 +23,8 @@ Welcome to the mtga-commentary-automation wiki!
 ## game_history_event
 
 配列。<br />
-配列の要素数と、2番目の要素（文字列）が何かによって扱いを変える。
+配列の要素数と、2番目の要素（文字列）が何かによって扱いを変える。<br />
+どれにも引っかからなかったときにデバッグログを残すようにしたい。<br />
 
 ### 要素数:1
 
@@ -70,21 +71,48 @@ Welcome to the mtga-commentary-automation wiki!
   * { "text": `カード名`, "type": `hero/opponent` }
   * " sent to graveyard "
   * `(理由)`
-    * (SBA_Damage)
     * (Sacrifice)
-      * 
+    * (SBA_Damage)
+    * (SBA_UnattachedAura)
+      * SBAは状況起因処理（State-Based Action）の略
+* ` blocks `
+  * { "text": `カード名`, "type": `hero/opponent` }
+  * " blocks "
+  * { "text": `カード名`, "type": `opponent/hero` }
 
 ### 要素数:4
 
 * `'s `
   * { "text": `カード名`, "type": `hero/opponent` }
   * "'s "
-  * { "text": `ability`, "type": "ability", "hover": `マナコスト`}
+  * { "text": `ability`, "type": "ability", "hover": `コスト`}
     * hoverは必須でない。
   * " resolves"
 
+### 要素数:5
 
-### 要素数:5以上
+* `'s `
+  * { "text": `カード名`, "type": "opponent" }
+  * "'s "
+  * { "text": `ability`, "type": "ability", "hover": `コスト`}
+    * hoverは必須でない。
+  * ": "
+  * { "text": `相手のscreenName`, "type": "opponent" }
+  * " draws"
+
+### 要素数:6
+
+* `'s `
+  * { "text": `カード名`, "type": "hero" }
+  * "'s "
+  * { "text": `ability`, "type": "ability", "hover": `コスト`}
+    * hoverは必須でない。
+  * ": "
+  * { "text": `自分のscreenName`, "type": "hero" }
+  * " draws "
+  * { "text": `カード名`, "type": "hero" }
+
+### 要素数:7以上
 
 * `'s starting hand: `
   * { "text": `自分のscreenName`, "type": "hero" }
@@ -105,8 +133,10 @@ Welcome to the mtga-commentary-automation wiki!
 
 # MTGATrackerがWebSocketで送って**こない**JSONメッセージ一覧
 
+いずれも、MTGATracker側でログ解析に失敗している可能性がある。
+
 * 誘発型能力の誘発
 * 起動型能力の起動
 * 対象を取る呪文や能力の対象
-
-いずれも、MTGATracker側でログ解析に失敗している可能性がある。
+* トークン生成
+  * これはマジでログに出ていない可能性がある
