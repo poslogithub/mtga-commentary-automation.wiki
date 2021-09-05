@@ -10,15 +10,11 @@ Welcome to the mtga-commentary-automation wiki!
   * game_state (無視する)
     * draw_odds
   * message
-    * authenticateResponse
+    * authenticateResponse (無視する)
     * decisionPlayerChange (無視する)
     * game_history_event
   * None
     * match_complete
-
-## `authenticateResponse`
-
-自分の[[screenName]]取得に使う（authenticateResponse.screenName）。
 
 ## `game_history_event`
 
