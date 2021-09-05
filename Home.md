@@ -16,28 +16,42 @@ Welcome to the mtga-commentary-automation wiki!
   * None
     * match_complete
 
-## authenticateResponse
+## `authenticateResponse`
 
 自分の[[screenName]]取得に使う（authenticateResponse.screenName）。
 
-## game_history_event
+## `game_history_event`
 
 配列。<br />
 2番目の要素（文字列）が何かによって扱いを変える。<br />
 どれにも引っかからなかったときにデバッグログを残すようにしたい。<br />
 
-### None（2番目の要素無し）
+### `None`（2番目の要素無し）
 
 * { "text": "`N` / `screenName` Turn `M`", "type": "turn" }
   * `N`は自分と相手を合わせたターン数、<br />screenNameはアクティブプレイヤーの[[screenName]]、<br />`M`はアクティブプレイヤーのターン数
 
-### attacking
+### `attacking`
 
 * （共通）攻撃クリーチャー指定
   * { "text": `カード名`, "type": `hero/opponent` }
   * " attacking"
 
-### draws
+### `blocks`
+
+* （共通）ブロック
+  * { "text": `カード名`, "type": `hero/opponent` }
+  * " blocks "
+  * { "text": `カード名`, "type": `opponent/hero` }
+
+### `casts`
+
+* （共通）呪文のキャスト
+  * { "text": `screenName`, "type": `hero/opponent` }
+  * " casts "
+  * { "text": `カード名`, "type": `hero/opponent` }
+
+### `draws`
 
 * （対戦相手）ドロー
   * { "text": `相手のscreenName`, "type": "opponent" }
@@ -47,42 +61,20 @@ Welcome to the mtga-commentary-automation wiki!
   * " draws "
   * { "text": `カード名`, "type": "hero" }
 
-### resolves
-
-* （共通）呪文の解決
-  * { "text": `カード名`, "type": `hero/opponent` }
-  * " resolves"
-
-### vs
-
-* ゲーム開始
-  * { "text": `自分のscreenName`, "type": "hero" }
-  * " vs "
-  * { "text": `相手のscreenName`, "type": "opponent" }
-
-### plays
+### `plays`
 
 * （共通）土地のプレイ
   * { "text": `screenName`, "type": `hero/opponent` }
   * " plays "
   * { "text": `カード名`, "type": `hero/opponent` }
 
-### casts
+### `resolves`
 
-* （共通）呪文のキャスト
-  * { "text": `screenName`, "type": `hero/opponent` }
-  * " casts "
+* （共通）呪文の解決
   * { "text": `カード名`, "type": `hero/opponent` }
+  * " resolves"
 
-### 's life total changed
-
-* （共通）ライフの変動
-  * { "text": `screenName`, "type": `hero/opponent` }
-  * "'s life total changed "
-  * "`N` -> `M`"
-    * `N`は変更前のライフ総量、<br />`M`は変更前のライフ総量
-
-### sent to graveyard
+### `sent to graveyard`
 
 * （共通）墓地送り
   * { "text": `カード名`, "type": `hero/opponent` }
@@ -94,12 +86,12 @@ Welcome to the mtga-commentary-automation wiki!
     * "(SBA_ZeroToughness)"
       * SBAは状況起因処理（State-Based Action）の略
 
-### `blocks`
+### `vs`
 
-* （共通）ブロック
-  * { "text": `カード名`, "type": `hero/opponent` }
-  * " blocks "
-  * { "text": `カード名`, "type": `opponent/hero` }
+* ゲーム開始
+  * { "text": `自分のscreenName`, "type": "hero" }
+  * " vs "
+  * { "text": `相手のscreenName`, "type": "opponent" }
 
 ### `'s `
 
@@ -127,6 +119,14 @@ Welcome to the mtga-commentary-automation wiki!
   * " draws "
   * { "text": `カード名`, "type": "hero" }
 
+### `'s life total changed`
+
+* （共通）ライフの変動
+  * { "text": `screenName`, "type": `hero/opponent` }
+  * "'s life total changed "
+  * "`N` -> `M`"
+    * `N`は変更前のライフ総量、<br />`M`は変更前のライフ総量
+
 ### `'s starting hand: `
 
 * （自分）マリガンチェック
@@ -141,7 +141,7 @@ Welcome to the mtga-commentary-automation wiki!
 
 * { "text": `カード名`, "type": `hero/opponent` } と言ったとき、typeはコントローラではなくオーナを指す。<br />例えば、初子さらいで奪った相手の帆凧の僧侶を相互破壊のコストとして生け贄に捧げた場合、<br />[ { "text": 帆凧の僧侶, "type": "opponent" }, " sent to graveyard ", "(Sacrifice)" ]<br />というメッセージを受け取る。
 
-## match_complete
+## `match_complete`
 
 マッチ終了の検知と、勝者のscreenName（game.winner）取得に使う。
 
