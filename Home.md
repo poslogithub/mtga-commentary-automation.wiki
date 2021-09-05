@@ -82,8 +82,9 @@ Welcome to the mtga-commentary-automation wiki!
   * "`N` -> `M`"
     * `N`は変更前のライフ総量、<br />`M`は変更前のライフ総量
 
-### （共通）墓地送り
+### sent to graveyard
 
+* （共通）墓地送り
   * { "text": `カード名`, "type": `hero/opponent` }
   * " sent to graveyard "
   * `理由`
@@ -93,23 +94,22 @@ Welcome to the mtga-commentary-automation wiki!
     * "(SBA_ZeroToughness)"
       * SBAは状況起因処理（State-Based Action）の略
 
-* ` blocks `
+### `blocks`
+
+* （共通）ブロック
   * { "text": `カード名`, "type": `hero/opponent` }
   * " blocks "
   * { "text": `カード名`, "type": `opponent/hero` }
 
-### 要素数:4
+### `'s `
 
-* `'s `
+* （共通）能力の解決
   * { "text": `カード名`, "type": `hero/opponent` }
   * "'s "
   * { "text": `ability`, "type": "ability", "hover": `コスト`}
     * hoverは必須でない。
   * " resolves"
-
-### 要素数:5
-
-* `'s `
+* （対戦相手）能力によるドロー
   * { "text": `カード名`, "type": "opponent" }
   * "'s "
   * { "text": `ability`, "type": "ability", "hover": `コスト`}
@@ -117,10 +117,7 @@ Welcome to the mtga-commentary-automation wiki!
   * ": "
   * { "text": `相手のscreenName`, "type": "opponent" }
   * " draws"
-
-### 要素数:6
-
-* `'s `
+* （自分）能力によるドロー
   * { "text": `カード名`, "type": "hero" }
   * "'s "
   * { "text": `ability`, "type": "ability", "hover": `コスト`}
@@ -130,20 +127,18 @@ Welcome to the mtga-commentary-automation wiki!
   * " draws "
   * { "text": `カード名`, "type": "hero" }
 
-### 要素数:7以上
+### `'s starting hand: `
 
-* `'s starting hand: `
+* （自分）マリガンチェック
   * { "text": `自分のscreenName`, "type": "hero" }
   * "'s starting hand: "
   * { "text": `カード名`, "type": "hero" }
   * ", "
-  * 以下、カード名と", "を繰り返し
+  * { "text": `カード名`, "type": "hero" }
+  * 以下、", "とカード名を7枚になるまで繰り返し
 
 ### 備考
 
-* 便宜上JSONメッセージと呼んでいるが、厳密にはJSONではない。<br />文字列をダブルクォートではなくシングルクォートで囲っていたり、キー名をダブルクォートで囲ってなかったりする。
-  * MTGATracker側の修正候補です...
-    * そんなことはありませんでした。`print(blob)`ってのが悪かった。
 * { "text": `カード名`, "type": `hero/opponent` } と言ったとき、typeはコントローラではなくオーナを指す。<br />例えば、初子さらいで奪った相手の帆凧の僧侶を相互破壊のコストとして生け贄に捧げた場合、<br />[ { "text": 帆凧の僧侶, "type": "opponent" }, " sent to graveyard ", "(Sacrifice)" ]<br />というメッセージを受け取る。
 
 ## match_complete
