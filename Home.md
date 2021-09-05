@@ -23,51 +23,67 @@ Welcome to the mtga-commentary-automation wiki!
 ## game_history_event
 
 配列。<br />
-配列の要素数と、2番目の要素（文字列）が何かによって扱いを変える。<br />
+2番目の要素（文字列）が何かによって扱いを変える。<br />
 どれにも引っかからなかったときにデバッグログを残すようにしたい。<br />
 
-### 要素数:1
+### None（2番目の要素無し）
 
-* 2番目の要素無し
-  * { "text": "`N` / `screenName` Turn `M`", "type": "turn" }
-    * `N`は自分と相手を合わせたターン数、<br />screenNameはアクティブプレイヤーの[[screenName]]、<br />`M`はアクティブプレイヤーのターン数
+* { "text": "`N` / `screenName` Turn `M`", "type": "turn" }
+  * `N`は自分と相手を合わせたターン数、<br />screenNameはアクティブプレイヤーの[[screenName]]、<br />`M`はアクティブプレイヤーのターン数
 
-### 要素数:2
+### attacking
 
-* ` draws`
-  * { "text": `相手のscreenName`, "type": "opponent" }
-  * " draws"
-* ` resolves`
-  * { "text": `カード名`, "type": `hero/opponent` }
-  * " resolves"
-* ` attacking`
+* （共通）攻撃クリーチャー指定
   * { "text": `カード名`, "type": `hero/opponent` }
   * " attacking"
 
-### 要素数:3
+### draws
 
-* ` vs `
-  * { "text": `自分のscreenName`, "type": "hero" }
-  * " vs "
+* （対戦相手）ドロー
   * { "text": `相手のscreenName`, "type": "opponent" }
-* ` plays `
-  * { "text": `screenName`, "type": `hero/opponent` }
-  * " plays "
-  * { "text": `カード名`, "type": `hero/opponent` }
-* ` casts `
-  * { "text": `screenName`, "type": `hero/opponent` }
-  * " casts "
-  * { "text": `カード名`, "type": `hero/opponent` }
-* ` draws `
+  * " draws"
+* （自分）カード名をドロー
   * { "text": `自分のscreenName`, "type": "hero" }
   * " draws "
   * { "text": `カード名`, "type": "hero" }
-* `'s life total changed `
+
+### resolves
+
+* （共通）呪文の解決
+  * { "text": `カード名`, "type": `hero/opponent` }
+  * " resolves"
+
+### vs
+
+* ゲーム開始
+  * { "text": `自分のscreenName`, "type": "hero" }
+  * " vs "
+  * { "text": `相手のscreenName`, "type": "opponent" }
+
+### plays
+
+* （共通）土地のプレイ
+  * { "text": `screenName`, "type": `hero/opponent` }
+  * " plays "
+  * { "text": `カード名`, "type": `hero/opponent` }
+
+### casts
+
+* （共通）呪文のキャスト
+  * { "text": `screenName`, "type": `hero/opponent` }
+  * " casts "
+  * { "text": `カード名`, "type": `hero/opponent` }
+
+### 's life total changed
+
+* （共通）ライフの変動
   * { "text": `screenName`, "type": `hero/opponent` }
   * "'s life total changed "
   * "`N` -> `M`"
     * `N`は変更前のライフ総量、<br />`M`は変更前のライフ総量
-* ` sent to graveyard `
+
+### （共通）墓地送り
+
   * { "text": `カード名`, "type": `hero/opponent` }
   * " sent to graveyard "
   * `理由`
@@ -76,6 +92,7 @@ Welcome to the mtga-commentary-automation wiki!
     * "(SBA_UnattachedAura)"
     * "(SBA_ZeroToughness)"
       * SBAは状況起因処理（State-Based Action）の略
+
 * ` blocks `
   * { "text": `カード名`, "type": `hero/opponent` }
   * " blocks "
