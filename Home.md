@@ -126,6 +126,7 @@ Welcome to the mtga-commentary-automation wiki!
 
 * 便宜上JSONメッセージと呼んでいるが、厳密にはJSONではない。<br />文字列をダブルクォートではなくシングルクォートで囲っていたり、キー名をダブルクォートで囲ってなかったりする。
   * MTGATracker側の修正候補です...
+    * そんなことはありませんでした。`print(blob)`ってのが悪かった。
 * { "text": `カード名`, "type": `hero/opponent` } と言ったとき、typeはコントローラではなくオーナを指す。<br />例えば、初子さらいで奪った相手の帆凧の僧侶を相互破壊のコストとして生け贄に捧げた場合、<br />[ { "text": 帆凧の僧侶, "type": "opponent" }, " sent to graveyard ", "(Sacrifice)" ]<br />というメッセージを受け取る。
 
 ## match_complete
