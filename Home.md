@@ -176,3 +176,8 @@ Welcome to the mtga-commentary-automation wiki!
 * 持ち時間の消費
 * トークン生成
   * トークン生成はログに出ていない可能性がある
+
+# exe化
+
+[Pythonスクリプトをexe化する | Python学習講座](https://www.python.ambitious-engineer.com/archives/3306)<br />
+これを参考に、PyInstallerで頑張るぞい。
