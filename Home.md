@@ -9,12 +9,13 @@ Welcome to the mtga-commentary-automation wiki!
     * error
   * game_state (無視する)
     * draw_odds
+    * match_complete
   * message
     * authenticateResponse (無視する)
     * decisionPlayerChange (無視する)
     * game_history_event
-  * None
-    * match_complete (無視する)
+
+要するに、`"data_type": "message"`であり、`game_history_event`が存在するメッセージのみを実況のために扱う。
 
 ## `game_history_event`
 
