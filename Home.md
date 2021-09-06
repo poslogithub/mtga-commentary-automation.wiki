@@ -14,7 +14,7 @@ Welcome to the mtga-commentary-automation wiki!
     * decisionPlayerChange (無視する)
     * game_history_event
   * None
-    * match_complete
+    * match_complete (無視する)
 
 ## `game_history_event`
 
@@ -24,8 +24,11 @@ Welcome to the mtga-commentary-automation wiki!
 
 ### `None`（2番目の要素無し）
 
-* { "text": "`N` / `screenName` Turn `M`", "type": "turn" }
-  * `N`は自分と相手を合わせたターン数、<br />screenNameはアクティブプレイヤーの[[screenName]]、<br />`M`はアクティブプレイヤーのターン数
+* ゲーム終了
+  * {"text": "`screenName` won!", "type": "game"}
+* ターン開始
+  * { "text": "`N` / `screenName` Turn `M`", "type": "turn" }
+    * `N`は自分と相手を合わせたターン数、<br />screenNameはアクティブプレイヤーの[[screenName]]、<br />`M`はアクティブプレイヤーのターン数
 
 ### `attacking`
 
