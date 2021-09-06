@@ -88,12 +88,16 @@ Welcome to the mtga-commentary-automation wiki!
   * { "text": `カード名`, "type": `hero/opponent` }
   * " sent to graveyard "
   * `理由`
+    * "(Conjure)"
+    * "(Discard)"
     * "(Destroy)"
     * "(Sacrifice)"
     * "(SBA_Damage)"
     * "(SBA_UnattachedAura)"
     * "(SBA_ZeroToughness)"
       * SBAは状況起因処理（State-Based Action）の略
+    * "(nil)"
+      * 立ち消え等の不明な原因
 
 ### `vs`
 
