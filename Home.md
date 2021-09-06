@@ -60,6 +60,15 @@ Welcome to the mtga-commentary-automation wiki!
   * " draws "
   * { "text": `カード名`, "type": "hero" }
 
+### `exiles`
+
+* （共通）呪文による追放
+  * { "text": `カード名`, "type": `hero/opponent` }
+    * 追放効果を持つ呪文
+  * " exiles "
+  * { "text": `カード名`, "type": `hero/opponent` }
+    * 追放されるカード
+
 ### `plays`
 
 * （共通）土地のプレイ
@@ -79,6 +88,7 @@ Welcome to the mtga-commentary-automation wiki!
   * { "text": `カード名`, "type": `hero/opponent` }
   * " sent to graveyard "
   * `理由`
+    * "(Destroy)"
     * "(Sacrifice)"
     * "(SBA_Damage)"
     * "(SBA_UnattachedAura)"
@@ -117,6 +127,13 @@ Welcome to the mtga-commentary-automation wiki!
   * { "text": `自分のscreenName`, "type": "hero" }
   * " draws "
   * { "text": `カード名`, "type": "hero" }
+* （共通）能力による追放
+  * { "text": `カード名`, "type": `hero/opponent` }
+  * "'s "
+  * { "text": `ability`, "type": "ability", "hover": `コスト`}
+    * hoverは必須でない。
+  * " exiles "
+  * { "text": `カード名`, "type": `hero/opponent` }
 
 ### `'s life total changed`
 
