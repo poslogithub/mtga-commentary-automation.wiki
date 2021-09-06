@@ -21,15 +21,14 @@ Welcome to the mtga-commentary-automation wiki!
 
 配列。<br />
 2番目の要素（文字列）が何かによって扱いを変える。<br />
-どれにも引っかからなかったときにデバッグログを残すようにしたい。<br />
 
 ### `None`（2番目の要素無し）
 
-* ゲーム終了
+* （共通）ゲーム終了
   * {"text": "`screenName` won!", "type": "game"}
-* ターン開始
+* （共通）ターン開始
   * { "text": "`N` / `screenName` Turn `M`", "type": "turn" }
-    * `N`は自分と相手を合わせたターン数、<br />screenNameはアクティブプレイヤーの[[screenName]]、<br />`M`はアクティブプレイヤーのターン数
+    * `N`は自分と対戦相手を合わせたターン数、<br />screenNameはアクティブプレイヤーの[[screenName]]、<br />`M`はアクティブプレイヤーのターン数
 
 ### `attacking`
 
