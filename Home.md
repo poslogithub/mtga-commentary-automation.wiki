@@ -13,7 +13,7 @@ Welcome to the mtga-commentary-automation wiki!
   * message
     * authenticateResponse (無視する)
     * decisionPlayerChange (無視する)
-    * game_history_event
+    * game_history_event (無視する)
 
 要するに、`"data_type": "message"`であり、`game_history_event`が存在するメッセージのみを実況のために扱う。
 
@@ -28,7 +28,7 @@ Welcome to the mtga-commentary-automation wiki!
   * {"text": "`screenName` won!", "type": "game"}
 * （共通）ターン開始
   * { "text": "`N` / `screenName` Turn `M`", "type": "turn" }
-    * `N`は自分と対戦相手を合わせたターン数、<br />screenNameはアクティブプレイヤーの[[screenName]]、<br />`M`はアクティブプレイヤーのターン数
+    * `N`は自分と対戦相手を合わせたターン数、<br />`screenName`はアクティブプレイヤーの[[screenName]]、<br />`M`はアクティブプレイヤーのターン数
 
 ### `attacking`
 
@@ -53,7 +53,7 @@ Welcome to the mtga-commentary-automation wiki!
 ### `draws`
 
 * （対戦相手）ドロー
-  * { "text": `相手のscreenName`, "type": "opponent" }
+  * { "text": `対戦相手のscreenName`, "type": "opponent" }
   * " draws"
 * （自分）カード名をドロー
   * { "text": `自分のscreenName`, "type": "hero" }
@@ -101,10 +101,12 @@ Welcome to the mtga-commentary-automation wiki!
 
 ### `vs`
 
+自分の対戦相手の[[screenName]]取得に使用する。
+
 * ゲーム開始
   * { "text": `自分のscreenName`, "type": "hero" }
   * " vs "
-  * { "text": `相手のscreenName`, "type": "opponent" }
+  * { "text": `対戦相手のscreenName`, "type": "opponent" }
 
 ### `'s `
 
@@ -120,7 +122,7 @@ Welcome to the mtga-commentary-automation wiki!
   * { "text": `ability`, "type": "ability", "hover": `コスト`}
     * hoverは必須でない。
   * ": "
-  * { "text": `相手のscreenName`, "type": "opponent" }
+  * { "text": `対戦相手のscreenName`, "type": "opponent" }
   * " draws"
 * （自分）能力によるドロー
   * { "text": `カード名`, "type": "hero" }
@@ -159,11 +161,7 @@ Welcome to the mtga-commentary-automation wiki!
 
 ### 備考
 
-* { "text": `カード名`, "type": `hero/opponent` } と言ったとき、typeはコントローラではなくオーナを指す。<br />例えば、初子さらいで奪った相手の帆凧の僧侶を相互破壊のコストとして生け贄に捧げた場合、<br />[ { "text": 帆凧の僧侶, "type": "opponent" }, " sent to graveyard ", "(Sacrifice)" ]<br />というメッセージを受け取る。
-
-## `match_complete`
-
-マッチ終了の検知と、勝者のscreenName（game.winner）取得に使う。
+* { "text": `カード名`, "type": `hero/opponent` } と言ったとき、typeはコントローラではなくオーナを指す。<br />例えば、初子さらいで奪った対戦相手の帆凧の僧侶を相互破壊のコストとして生け贄に捧げた場合、<br />[ { "text": 帆凧の僧侶, "type": "opponent" }, " sent to graveyard ", "(Sacrifice)" ]<br />というメッセージを受け取る。
 
 # MTGATrackerがWebSocketで送って**こない**JSONメッセージ一覧
 
