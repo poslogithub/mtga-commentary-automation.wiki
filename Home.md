@@ -45,7 +45,8 @@ Welcome to the mtga-commentary-automation wiki!
   * message
     * authenticateResponse (無視する)
     * decisionPlayerChange (無視する)
-    * game_history_event (無視する)
+    * game_history_event
+* match_complete (無視する)
 
 要するに、`"data_type": "message"`であり、`game_history_event`が存在するメッセージのみを実況のために扱う。
 
