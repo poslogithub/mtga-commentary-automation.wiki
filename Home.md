@@ -6,6 +6,7 @@
   * 同梱ファイル（LICENSE, readme.txt, config, etc）を自動的に同梱するようにする
     * 参考：[Using Spec Files - PyInstaller 4.5.1 documentation](https://pyinstaller.readthedocs.io/en/stable/spec-files.html#adding-data-file)
   * exeファイルにバージョン番号を付与する
+    * 参考：[Using PyInstaller - PyInstaller 4.5.1 documentation|https://pyinstaller.readthedocs.io/en/stable/usage.html?highlight=VSVersionInfo#capturing-windows-version-data]
   * exe以外のファイル（外部ライブラリ）を別フォルダに収めるようにする
     * できるかどうかわからん
 * Loggerが機能していないので機能させる
