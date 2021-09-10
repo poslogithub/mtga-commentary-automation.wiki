@@ -1,4 +1,35 @@
-Welcome to the mtga-commentary-automation wiki!
+# TODOリスト
+
+## ～version 1.0.0
+
+* PyInstallerによるバイナリ作成を簡便化する
+  * 同梱ファイル（LICENSE, readme.txt, config, etc）を自動的に同梱するようにする
+    * 参考：[Using Spec Files - PyInstaller 4.5.1 documentation](https://pyinstaller.readthedocs.io/en/stable/spec-files.html#adding-data-file)
+  * exe以外のファイル（外部ライブラリ）を別フォルダに収めるようにする
+    * できるかどうかわからん
+* Loggerが機能していないので機能させる
+* speakAlone, speakOpponentOnlyのテスト
+* readme.txtの作成
+* 紹介動画の作成
+
+## version 1.1.0～
+
+* 実況内容の追加（都度）
+  * 例えばレジェンド・ルールによる墓地送りはしゃべらないはずなのでしゃべるようにする
+  * 占術やサーチはそもそもMTGAのログに含まれているか不明なので望み薄
+* exVOICE対応
+  * {cid}.jsonにfileキーを追加して実行させる、実行アプリケーションはOSで選んでくれ
+* SeikaSey2.exeのオプションに対応
+  * 機能自体は実装済なのでテストするだけ
+* 多言語対応
+  * mtgatracker_backendにconfig.jsonを作成することになる
+    * ついでに待ち受けポート番号とかも指定できるようにする
+* ゲーム中以外の実況
+  * パックを剥いたり
+  * ドラフトピック
+* 実況条件の多様化
+  * 例えばライフが減少した際に、4点以下と5点以上で異なる内容を話す
+  * 例えばキーカードをドローしたりキャストしたりした場合に異なる内容を話す
 
 # 実況内容
 
