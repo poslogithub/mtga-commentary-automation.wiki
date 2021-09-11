@@ -39,38 +39,6 @@
   * 例えばライフが減少した際に、4点以下と5点以上で異なる内容を話す
   * 例えばキーカードをドローしたりキャストしたりした場合に異なる内容を話す
 
-# 実況内容
-
-## 実況するイベント
-
-* ゲーム開始
-* ゲーム終了
-* マリガンチェック
-* 自分のドロー
-* 土地のプレイ
-* 呪文のキャスト
-* 攻撃クリーチャー指定
-* ブロッククリーチャー指定
-* 墓地送り
-  * 理由によって実況内容が変わる
-  * 非パーマネント呪文の解決による墓地送りは実況しない
-* カードの追放
-* ライフ変動
-
-## 実況しないイベント
-
-* 該当するメッセージがMTGATrackerから来ないため
-  * マリガン
-  * 非パーマネント呪文が解決されたことによる墓地送り
-  * 起動型能力の起動（実況したい）
-  * 誘発型能力の誘発
-  * 占術（実況したい）
-  * サーチ（実況したい）
-* 不要と判断したため
-  * 対戦相手のドロー
-  * 呪文の解決
-  * 能力の解決
-
 # MTGATrackerがWebSocketで送ってくるJSONメッセージ一覧
 
 * data_type
@@ -91,50 +59,51 @@
 
 ## `game_history_event`
 
-配列。<br />
-2番目の要素（文字列）が何かによって扱いを変える。<br />
+配列。要素は辞書または文字列。<br />
+1番目の要素（辞書）と2番目の要素（文字列）によって実況内容を変えられるようにする。<br />
+また、実況には必ず主体を定める。自分=hero, 対戦相手=opponent。<br />
 
 ### `None`（2番目の要素無し）
 
-* （共通）ゲーム終了
+* （共通）ゲーム終了（主体：自分）
   * {"text": "`screenName` won!", "type": "game"}
-* （共通）ターン開始
+* （共通）ターン開始（主体：screenName）
   * { "text": "`N` / `screenName` Turn `M`", "type": "turn" }
     * `N`は自分と対戦相手を合わせたターン数、<br />`screenName`はアクティブプレイヤーの[[screenName]]、<br />`M`はアクティブプレイヤーのターン数
 
 ### `attacking`
 
-* （共通）攻撃クリーチャー指定
+* （共通）攻撃クリーチャー指定（主体：攻撃クリーチャーのオーナー）
   * { "text": `カード名`, "type": `hero/opponent` }
   * " attacking"
 
 ### `blocks`
 
-* （共通）ブロック
+* （共通）ブロック（主体：ブロッククリーチャーのオーナー）
   * { "text": `カード名`, "type": `hero/opponent` }
   * " blocks "
   * { "text": `カード名`, "type": `opponent/hero` }
 
 ### `casts`
 
-* （共通）呪文のキャスト
+* （共通）呪文のキャスト（主体：screenName）
   * { "text": `screenName`, "type": `hero/opponent` }
   * " casts "
   * { "text": `カード名`, "type": `hero/opponent` }
 
 ### `draws`
 
-* （対戦相手）ドロー
+* （対戦相手）ドロー（主体：対戦相手）
   * { "text": `対戦相手のscreenName`, "type": "opponent" }
   * " draws"
-* （自分）カード名をドロー
+* （自分）カード名をドロー（主体：自分）
   * { "text": `自分のscreenName`, "type": "hero" }
   * " draws "
   * { "text": `カード名`, "type": "hero" }
 
 ### `exiles`
 
-* （共通）呪文による追放
+* （共通）呪文による追放（主体：追放されるカードのオーナー）
   * { "text": `カード名`, "type": `hero/opponent` }
     * 追放効果を持つ呪文
   * " exiles "
@@ -143,20 +112,20 @@
 
 ### `plays`
 
-* （共通）土地のプレイ
+* （共通）土地のプレイ（主体：screenName）
   * { "text": `screenName`, "type": `hero/opponent` }
   * " plays "
   * { "text": `カード名`, "type": `hero/opponent` }
 
 ### `resolves`
 
-* （共通）呪文の解決
+* （共通）呪文の解決（主体：解決される呪文のオーナー）
   * { "text": `カード名`, "type": `hero/opponent` }
   * " resolves"
 
 ### `sent to graveyard`
 
-* （共通）墓地送り
+* （共通）墓地送り（主体：墓地に送られるカードのオーナー）
   * { "text": `カード名`, "type": `hero/opponent` }
   * " sent to graveyard "
   * `理由`
@@ -175,20 +144,20 @@
 
 自分の対戦相手の[[screenName]]取得に使用する。
 
-* ゲーム開始
+* ゲーム開始（主体：自分）
   * { "text": `自分のscreenName`, "type": "hero" }
   * " vs "
   * { "text": `対戦相手のscreenName`, "type": "opponent" }
 
 ### `'s `
 
-* （共通）能力の解決
+* （共通）能力の解決（主体：カード名のオーナー）
   * { "text": `カード名`, "type": `hero/opponent` }
   * "'s "
   * { "text": `ability`, "type": "ability", "hover": `コスト`}
     * hoverは必須でない。
   * " resolves"
-* （対戦相手）能力によるドロー
+* （対戦相手）能力によるドロー（主体：対戦相手）
   * { "text": `カード名`, "type": "opponent" }
   * "'s "
   * { "text": `ability`, "type": "ability", "hover": `コスト`}
@@ -196,7 +165,7 @@
   * ": "
   * { "text": `対戦相手のscreenName`, "type": "opponent" }
   * " draws"
-* （自分）能力によるドロー
+* （自分）能力によるドロー（主体：自分）
   * { "text": `カード名`, "type": "hero" }
   * "'s "
   * { "text": `ability`, "type": "ability", "hover": `コスト`}
@@ -205,7 +174,7 @@
   * { "text": `自分のscreenName`, "type": "hero" }
   * " draws "
   * { "text": `カード名`, "type": "hero" }
-* （共通）能力による追放
+* （共通）能力による追放（追放されるカードのオーナー）
   * { "text": `カード名`, "type": `hero/opponent` }
   * "'s "
   * { "text": `ability`, "type": "ability", "hover": `コスト`}
@@ -215,7 +184,7 @@
 
 ### `'s life total changed`
 
-* （共通）ライフの変動
+* （共通）ライフの変動（主体：screenName）
   * { "text": `screenName`, "type": `hero/opponent` }
   * "'s life total changed "
   * "`N` -> `M`"
@@ -223,7 +192,7 @@
 
 ### `'s starting hand: `
 
-* （自分）マリガンチェック
+* （自分）マリガンチェック（主体：自分）
   * { "text": `自分のscreenName`, "type": "hero" }
   * "'s starting hand: "
   * { "text": `カード名`, "type": "hero" }
@@ -235,7 +204,7 @@
 
 * { "text": `カード名`, "type": `hero/opponent` } と言ったとき、typeはコントローラではなくオーナを指す。<br />例えば、初子さらいで奪った対戦相手の帆凧の僧侶を相互破壊のコストとして生け贄に捧げた場合、<br />[ { "text": 帆凧の僧侶, "type": "opponent" }, " sent to graveyard ", "(Sacrifice)" ]<br />というメッセージを受け取る。
 
-# MTGATrackerがWebSocketで送って**こない**JSONメッセージ一覧
+# MTGATrackerがWebSocketで送ってこないJSONメッセージ一覧
 
 いずれも、MTGATracker側でログ解析に失敗している可能性がある。
 
@@ -246,8 +215,3 @@
 * 持ち時間の消費
 * トークン生成
   * トークン生成はログに出ていない可能性がある
-
-# exe化
-
-[Pythonスクリプトをexe化する | Python学習講座](https://www.python.ambitious-engineer.com/archives/3306)<br />
-これを参考に、PyInstallerで頑張るぞい。
