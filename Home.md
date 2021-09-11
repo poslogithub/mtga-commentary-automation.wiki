@@ -14,6 +14,8 @@
     * できなさそう
   * リポジトリのルートで`PyInstaller <specファイル>`を実行すればOKになりました。
   * `.vscode\tasks.json`をVisual Studio Codeのビルドタスクに使えます。
+* 設定読み込み後に設定内容をしゃべる
+* speakAloneをspeakDuoに変更
 * Loggerが機能していないので機能させる
 * speakAlone, speakOpponentOnlyのテスト
 * 【済】readme.txtの作成
