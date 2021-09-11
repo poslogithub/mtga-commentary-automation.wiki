@@ -17,7 +17,7 @@
 * Loggerが機能していないので機能させる
 * speakAlone, speakOpponentOnlyのテスト
 * 【済】readme.txtの作成
-* マニュアルとしてのWikiの整理
+* [マニュアル](https://github.com/poslogithub/binary-dist/blob/main/commentary_backend_MANUAL.md)の整備
 * 紹介動画の作成
 
 ## version 1.1.0～
