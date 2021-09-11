@@ -2,14 +2,17 @@
 
 ## ～version 1.0.0
 
-* PyInstallerによるバイナリ作成を簡便化する
-  * 同梱ファイル（LICENSE, readme.txt, config, etc）を自動的に同梱するようにする
+* 【済】PyInstallerによるexe化を簡便化する
+  * 【済】同梱ファイル（LICENSE, readme.txt, config, etc）を自動的に同梱するようにする
+    * 同梱ファイルはexe化対象ファイルと同じフォルダに置きました
     * 参考：[Using Spec Files - PyInstaller 4.5.1 documentation](https://pyinstaller.readthedocs.io/en/stable/spec-files.html#adding-data-file)
-  * exeファイルにバージョン番号を付与する
+  * 【済】exeファイルにバージョン番号を付与する
     * 参考：[Using PyInstaller - PyInstaller 4.5.1 documentation](https://pyinstaller.readthedocs.io/en/stable/usage.html?highlight=VSVersionInfo#capturing-windows-version-data)
     * 参考：[VarFileInfo BLOCK statement - Win32 apps | Microsoft Docs](https://docs.microsoft.com/en-us/windows/win32/menurc/varfileinfo-block)
-  * exe以外のファイル（外部ライブラリ）を別フォルダに収めるようにする
-    * できるかどうかわからん
+    * バージョンファイルはexe化対象ファイルと同じフォルダに置きました
+  * 【没】exe以外のファイル（外部ライブラリ）を別フォルダに収めるようにする
+    * できなさそう
+  * リポジトリのルートで`PyInstaller <specファイル>`を実行すればOKになりました。
 * Loggerが機能していないので機能させる
 * speakAlone, speakOpponentOnlyのテスト
 * readme.txtの作成
