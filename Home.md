@@ -13,9 +13,11 @@
   * 【没】exe以外のファイル（外部ライブラリ）を別フォルダに収めるようにする
     * できなさそう
   * リポジトリのルートで`PyInstaller <specファイル>`を実行すればOKになりました。
+  * `.vscode\tasks.json`をVisual Studio Codeのビルドタスクに使えます。
 * Loggerが機能していないので機能させる
 * speakAlone, speakOpponentOnlyのテスト
-* readme.txtの作成
+* 【済】readme.txtの作成
+* マニュアルとしてのWikiの整理
 * 紹介動画の作成
 
 ## version 1.1.0～
