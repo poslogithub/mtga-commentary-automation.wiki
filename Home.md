@@ -14,10 +14,15 @@
     * できなさそう
   * リポジトリのルートで`PyInstaller <specファイル>`を実行すればOKになりました。
   * `.vscode\tasks.json`をVisual Studio Codeのビルドタスクに使えます。
-* 設定読み込み後に設定内容をしゃべる
-* speakAloneをspeakDuoに変更
+* 【済】設定読み込み後に設定内容をしゃべる
+* 【済】speakAloneをspeakDuoに変更
 * Loggerが機能していないので機能させる
 * speakAlone, speakOpponentOnlyのテスト
+  * トークンの攻撃は実況していない
+  * 悲哀の徘徊者の起動型能力をキャンセルして禁忌の調査をキャストした時に、「悲哀の徘徊者をキャスト」と言う
+  * 禁忌の調査で悲哀の徘徊者を生け贄に捧げた時にしゃべらない
+  * 禁忌の調査でのドロー時にしゃべらない<br />「'str' object has no attribute 'get'」と表示されているので、jsonが想定と異なる可能性がある
+  * 受信したjson見ないと何とも言えない
 * 【済】readme.txtの作成
 * [マニュアル](https://github.com/poslogithub/binary-dist/blob/main/commentary_backend_MANUAL.md)の整備
 * 紹介動画の作成
