@@ -2,15 +2,15 @@
 
 ## ～version 1.0.1
 
-* Loggerが機能していないので機能させる
+* 【済】Loggerが機能していないので機能させる
   * [logging --- Python 用ロギング機能 &#8212; Python 3.9.4 ドキュメント](https://docs.python.org/ja/3/library/logging.html)
   * [pythonのlogger奮闘記 ～簡単な使い方から複数ファイルを跨る使い方まで～ - Qiita](https://qiita.com/mimitaro/items/9fa7e054d60290d13bfc)
   * あとはmtgatracker_backendのmtga_app.pyを参考にしつつ。
 * speakAlone, speakOpponentOnlyのテスト
   * トークンの攻撃は実況していない
   * 悲哀の徘徊者の起動型能力をキャンセルして禁忌の調査をキャストした時に、「悲哀の徘徊者をキャスト」と言う
-  * 禁忌の調査で悲哀の徘徊者を生け贄に捧げた時にしゃべらない
-  * 禁忌の調査でのドロー時にしゃべらない<br />「'str' object has no attribute 'get'」と表示されているので、jsonが想定と異なる可能性がある
+  * 【済】禁忌の調査で悲哀の徘徊者を生け贄に捧げた時にしゃべらない
+  * 禁忌の調査でのドロー時にしゃべらない
   * 受信したjson見ないと何とも言えない
 * [マニュアル](https://github.com/poslogithub/binary-dist/blob/main/commentary_backend_MANUAL.md)の整備
 * 紹介動画の作成
