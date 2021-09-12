@@ -3,6 +3,9 @@
 ## ～version 1.0.1
 
 * Loggerが機能していないので機能させる
+  * [logging --- Python 用ロギング機能 &#8212; Python 3.9.4 ドキュメント](https://docs.python.org/ja/3/library/logging.html)
+  * [pythonのlogger奮闘記 ～簡単な使い方から複数ファイルを跨る使い方まで～ - Qiita](https://qiita.com/mimitaro/items/9fa7e054d60290d13bfc)
+  * あとはmtgatracker_backend.pyのloggingを参考にしつつ。
 * speakAlone, speakOpponentOnlyのテスト
   * トークンの攻撃は実況していない
   * 悲哀の徘徊者の起動型能力をキャンセルして禁忌の調査をキャストした時に、「悲哀の徘徊者をキャスト」と言う
