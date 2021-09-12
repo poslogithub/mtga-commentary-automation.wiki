@@ -1,21 +1,7 @@
 # TODOリスト
 
-## ～version 1.0.0
+## ～version 1.0.1
 
-* 【済】PyInstallerによるexe化を簡便化する
-  * 【済】同梱ファイル（LICENSE, readme.txt, config, etc）を自動的に同梱するようにする
-    * 同梱ファイルはexe化対象ファイルと同じフォルダに置きました
-    * 参考：[Using Spec Files - PyInstaller 4.5.1 documentation](https://pyinstaller.readthedocs.io/en/stable/spec-files.html#adding-data-file)
-  * 【済】exeファイルにバージョン番号を付与する
-    * 参考：[Using PyInstaller - PyInstaller 4.5.1 documentation](https://pyinstaller.readthedocs.io/en/stable/usage.html?highlight=VSVersionInfo#capturing-windows-version-data)
-    * 参考：[VarFileInfo BLOCK statement - Win32 apps | Microsoft Docs](https://docs.microsoft.com/en-us/windows/win32/menurc/varfileinfo-block)
-    * バージョンファイルはexe化対象ファイルと同じフォルダに置きました
-  * 【没】exe以外のファイル（外部ライブラリ）を別フォルダに収めるようにする
-    * できなさそう
-  * リポジトリのルートで`PyInstaller <specファイル>`を実行すればOKになりました。
-  * `.vscode\tasks.json`をVisual Studio Codeのビルドタスクに使えます。
-* 【済】設定読み込み後に設定内容をしゃべる
-* 【済】speakAloneをspeakDuoに変更
 * Loggerが機能していないので機能させる
 * speakAlone, speakOpponentOnlyのテスト
   * トークンの攻撃は実況していない
@@ -23,12 +9,14 @@
   * 禁忌の調査で悲哀の徘徊者を生け贄に捧げた時にしゃべらない
   * 禁忌の調査でのドロー時にしゃべらない<br />「'str' object has no attribute 'get'」と表示されているので、jsonが想定と異なる可能性がある
   * 受信したjson見ないと何とも言えない
-* 【済】readme.txtの作成
 * [マニュアル](https://github.com/poslogithub/binary-dist/blob/main/commentary_backend_MANUAL.md)の整備
 * 紹介動画の作成
 
 ## version 1.1.0～
 
+* 起動時にconfig.jsonをGUIで編集できるようにする
+
+## version 1.2.0～
 * 実況内容の追加（都度）
   * 例えばレジェンド・ルールによる墓地送りはしゃべらないはずなのでしゃべるようにする
   * 占術やサーチはそもそもMTGAのログに含まれているか不明なので望み薄
@@ -222,3 +210,23 @@
 * 持ち時間の消費
 * トークン生成
   * トークン生成はログに出ていない可能性がある
+
+# 済リスト
+
+## version 1.0.0
+
+* 【済】PyInstallerによるexe化を簡便化する
+  * 【済】同梱ファイル（LICENSE, readme.txt, config, etc）を自動的に同梱するようにする
+    * 同梱ファイルはexe化対象ファイルと同じフォルダに置きました
+    * 参考：[Using Spec Files - PyInstaller 4.5.1 documentation](https://pyinstaller.readthedocs.io/en/stable/spec-files.html#adding-data-file)
+  * 【済】exeファイルにバージョン番号を付与する
+    * 参考：[Using PyInstaller - PyInstaller 4.5.1 documentation](https://pyinstaller.readthedocs.io/en/stable/usage.html?highlight=VSVersionInfo#capturing-windows-version-data)
+    * 参考：[VarFileInfo BLOCK statement - Win32 apps | Microsoft Docs](https://docs.microsoft.com/en-us/windows/win32/menurc/varfileinfo-block)
+    * バージョンファイルはexe化対象ファイルと同じフォルダに置きました
+  * 【没】exe以外のファイル（外部ライブラリ）を別フォルダに収めるようにする
+    * できなさそう
+  * リポジトリのルートで`PyInstaller <specファイル>`を実行すればOKになりました。
+  * `.vscode\tasks.json`をVisual Studio Codeのビルドタスクに使えます。
+* 【済】設定読み込み後に設定内容をしゃべる
+* 【済】speakAloneをspeakDuoに変更
+* 【済】readme.txtの作成
