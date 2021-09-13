@@ -12,12 +12,12 @@
   * 【済】禁忌の調査で悲哀の徘徊者を生け贄に捧げた時にしゃべらない
   * 禁忌の調査でのドロー時にしゃべらない
   * 受信したjson見ないと何とも言えない
-* [マニュアル](https://github.com/poslogithub/binary-dist/blob/main/commentary_backend_MANUAL.md)の整備
-* 紹介動画の作成
 
 ## version 1.1.0～
 
 * 起動時にconfig.jsonをGUIで編集できるようにする
+* [マニュアル](https://github.com/poslogithub/binary-dist/blob/main/commentary_backend_MANUAL.md)の整備
+* 紹介動画の作成
 
 ## version 1.2.0～
 * 実況内容の追加（都度）
