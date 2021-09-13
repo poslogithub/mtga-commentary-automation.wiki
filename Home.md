@@ -7,16 +7,14 @@
   * [pythonのlogger奮闘記 ～簡単な使い方から複数ファイルを跨る使い方まで～ - Qiita](https://qiita.com/mimitaro/items/9fa7e054d60290d13bfc)
   * あとはmtgatracker_backendのmtga_app.pyを参考にしつつ。
 * speakAlone, speakOpponentOnlyのテスト
-  * トークンの攻撃は実況していない
-  * 悲哀の徘徊者の起動型能力をキャンセルして禁忌の調査をキャストした時に、「悲哀の徘徊者をキャスト」と言う
   * 【済】禁忌の調査で悲哀の徘徊者を生け贄に捧げた時にしゃべらない
-  * 禁忌の調査でのドロー時にしゃべらない
-  * 受信したjson見ないと何とも言えない
+  * 【済】禁忌の調査でのドロー時にしゃべらない
 
 ## version 1.1.0～
 
 * VOICEROID2だとピッチ調整パラメータが初期化されてしまう？
   * speaker.jsonにピッチ調整パラメータのみのオブジェクトを追加して、speakオブジェクトの値として保持するようにする
+* speaker.jsonでidx=1, 2を非必須とする
 * 起動時にconfig.jsonをGUIで編集できるようにする
 * [マニュアル](https://github.com/poslogithub/binary-dist/blob/main/commentary_backend_MANUAL.md)の整備
 * 紹介動画の作成
