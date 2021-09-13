@@ -15,7 +15,8 @@
 
 ## version 1.1.0～
 
-* speaker.jsonにピッチ調整パラメータのみのオブジェクトを追加して、speakオブジェクトの値として保持するようにする
+* VOICEROID2だとピッチ調整パラメータが初期化されてしまう？
+  * speaker.jsonにピッチ調整パラメータのみのオブジェクトを追加して、speakオブジェクトの値として保持するようにする
 * 起動時にconfig.jsonをGUIで編集できるようにする
 * [マニュアル](https://github.com/poslogithub/binary-dist/blob/main/commentary_backend_MANUAL.md)の整備
 * 紹介動画の作成
