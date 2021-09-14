@@ -12,12 +12,15 @@
 
 ## version 1.1.0～
 
-* VOICEROID2だとピッチ調整パラメータが初期化されてしまう？
-  * speaker.jsonにピッチ調整パラメータのみのオブジェクトを追加して、speakオブジェクトの値として保持するようにする
-* speaker.jsonでidx=1, 2を非必須とする
+* 【没】VOICEROID2だとピッチ調整パラメータが初期化されてしまう？<br />→SeikaSay2が、保存されたボイスプリセットの設定値ではなく、製品スキャン時の設定値に戻す。
+* 【済】speaker.jsonにピッチ調整パラメータのみのオブジェクトを追加して、speakオブジェクトの値として保持するようにする
+* 【済】SeikaSey2.exeのオプションに対応
+  * CeVIOのalpha値とかoverBannerとかはテストしてない。する気もない。
 * 起動時にconfig.jsonをGUIで編集できるようにする
 * [マニュアル](https://github.com/poslogithub/binary-dist/blob/main/commentary_backend_MANUAL.md)の整備
 * 紹介動画の作成
+* 【没】Logging errorが出力される
+  * 例えば「ü」のような環境依存文字が含まれているメッセージがmtgatrackerから届いた際に、出力しようとしてエラーになる。<br />文字コード周りは鬼門なので修正しない。
 
 ## version 1.2.0～
 * 実況内容の追加（都度）
@@ -25,8 +28,7 @@
   * 占術やサーチはそもそもMTGAのログに含まれているか不明なので望み薄
 * exVOICE対応
   * {cid}.jsonにfileキーを追加して実行させる、実行アプリケーションはOSで選んでくれ
-* SeikaSey2.exeのオプションに対応
-  * 機能自体は実装済なのでテストするだけ
+* speaker.jsonでidx=1, 2を非必須とする
 * 多言語対応
   * mtgatracker_backendにconfig.jsonを作成することになる
     * ついでに待ち受けポート番号とかも指定できるようにする
