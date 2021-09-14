@@ -1,15 +1,5 @@
 # TODOリスト
 
-## ～version 1.0.1
-
-* 【済】Loggerが機能していないので機能させる
-  * [logging --- Python 用ロギング機能 &#8212; Python 3.9.4 ドキュメント](https://docs.python.org/ja/3/library/logging.html)
-  * [pythonのlogger奮闘記 ～簡単な使い方から複数ファイルを跨る使い方まで～ - Qiita](https://qiita.com/mimitaro/items/9fa7e054d60290d13bfc)
-  * あとはmtgatracker_backendのmtga_app.pyを参考にしつつ。
-* speakAlone, speakOpponentOnlyのテスト
-  * 【済】禁忌の調査で悲哀の徘徊者を生け贄に捧げた時にしゃべらない
-  * 【済】禁忌の調査でのドロー時にしゃべらない
-
 ## version 1.1.0～
 
 * 【没】VOICEROID2だとピッチ調整パラメータが初期化されてしまう？<br />→SeikaSay2が、保存されたボイスプリセットの設定値ではなく、製品スキャン時の設定値に戻す。
@@ -17,6 +7,7 @@
 * 【済】SeikaSey2.exeのオプションに対応
   * CeVIOのalpha値とかoverBannerとかはテストしてない。する気もない。
 * 起動時にconfig.jsonをGUIで編集できるようにする
+  * 参考：[【Python】tkinterを使ったGUIアプリケーションの作成方法 | OFFICE54](https://office54.net/python/tkinter/tkinter-how-to-use)
 * [マニュアル](https://github.com/poslogithub/binary-dist/blob/main/commentary_backend_MANUAL.md)の整備
 * 紹介動画の作成
 * 【没】Logging errorが出力される
@@ -236,3 +227,13 @@
 * 【済】設定読み込み後に設定内容をしゃべる
 * 【済】speakAloneをspeakDuoに変更
 * 【済】readme.txtの作成
+
+## version 1.0.1
+
+* 【済】Loggerが機能していないので機能させる
+  * [logging --- Python 用ロギング機能 &#8212; Python 3.9.4 ドキュメント](https://docs.python.org/ja/3/library/logging.html)
+  * [pythonのlogger奮闘記 ～簡単な使い方から複数ファイルを跨る使い方まで～ - Qiita](https://qiita.com/mimitaro/items/9fa7e054d60290d13bfc)
+  * あとはmtgatracker_backendのmtga_app.pyを参考にしつつ。
+* speakAlone, speakOpponentOnlyのテスト
+  * 【済】禁忌の調査で悲哀の徘徊者を生け贄に捧げた時にしゃべらない
+  * 【済】禁忌の調査でのドロー時にしゃべらない
