@@ -7,6 +7,7 @@
 * 【済】SeikaSey2.exeのオプションに対応
   * CeVIOのalpha値とかoverBannerとかはテストしてない。する気もない。
 * 起動時にconfig.jsonをGUIで編集できるようにする
+  * [[設定画面]]
   * 参考：[【Python】tkinterを使ったGUIアプリケーションの作成方法 | OFFICE54](https://office54.net/python/tkinter/tkinter-how-to-use)
 * [マニュアル](https://github.com/poslogithub/binary-dist/blob/main/commentary_backend_MANUAL.md)の整備
 * 紹介動画の作成
