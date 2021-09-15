@@ -9,7 +9,7 @@
 * 起動時にconfig.jsonをGUIで編集できるようにする
   * [[設定画面]]
   * 参考：[【Python】tkinterを使ったGUIアプリケーションの作成方法 | OFFICE54](https://office54.net/python/tkinter/tkinter-how-to-use)
-  * [【Python tkinter】ドロップダウンリスト（プルダウン）を表示：Comboboxウィジェット | OFFICE54](https://python.keicode.com/advanced/tkinter-widget-combobox.php)
+  * 参考：[【Python tkinter】ドロップダウンリスト（プルダウン）を表示：Comboboxウィジェット | OFFICE54](https://python.keicode.com/advanced/tkinter-widget-combobox.php)
 * [マニュアル](https://github.com/poslogithub/binary-dist/blob/main/commentary_backend_MANUAL.md)の整備
 * 紹介動画の作成
 * 【没】Logging errorが出力される
