@@ -10,6 +10,7 @@
   * [[設定画面]]
   * 参考：[【Python】tkinterを使ったGUIアプリケーションの作成方法 | OFFICE54](https://office54.net/python/tkinter/tkinter-how-to-use)
   * 参考：[【Python tkinter】ドロップダウンリスト（プルダウン）を表示：Comboboxウィジェット | OFFICE54](https://python.keicode.com/advanced/tkinter-widget-combobox.php)
+  * 参考：[Tkinter 入門: 2. Widget を配置しよう](https://www.shido.info/py/tkinter2.html)
 * [マニュアル](https://github.com/poslogithub/binary-dist/blob/main/commentary_backend_MANUAL.md)の整備
 * 紹介動画の作成
 * 【没】Logging errorが出力される
