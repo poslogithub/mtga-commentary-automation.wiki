@@ -2,26 +2,6 @@
 
 # TODOリスト
 
-## version 1.1.0～
-
-* 【没】VOICEROID2だとピッチ調整パラメータが初期化されてしまう？<br />→SeikaSay2が、保存されたボイスプリセットの設定値ではなく、製品スキャン時の設定値に戻す。
-* 【済】speaker.jsonにピッチ調整パラメータのみのオブジェクトを追加して、speakオブジェクトの値として保持するようにする
-* 【済】SeikaSey2.exeのオプションに対応
-  * CeVIOのalpha値とかoverBannerとかはテストしてない。する気もない。
-* 起動時にconfig.jsonをGUIで編集できるようにする
-  * [[設定画面]]
-  * 参考：[【Python】tkinterを使ったGUIアプリケーションの作成方法 | OFFICE54](https://office54.net/python/tkinter/tkinter-how-to-use)
-  * 参考：[【Python tkinter】ドロップダウンリスト（プルダウン）を表示：Comboboxウィジェット | OFFICE54](https://python.keicode.com/advanced/tkinter-widget-combobox.php)
-  * 参考：[【Python Tkinter】Button（ボタン）の使い方：オプション引数一覧（サイズ・配置・外観） | OFFICE54](https://office54.net/python/tkinter/python-tkinter-button)
-  * 参考：[Tkinter 入門: 2. Widget を配置しよう](https://www.shido.info/py/tkinter2.html)
-  * 参考：[ドロップダウンリストの作成【python tkinter sqlite3で家計簿を作る】 - memopy](https://memopy.hatenadiary.jp/entry/2017/06/01/231206)
-* 実況内容の追加（都度）
-  * 墓地送り時のreason: (SBA_Deathtouch)の追加
-  * 墓地送り時のreason: (Put)の追加
-* [マニュアル](https://github.com/poslogithub/binary-dist/blob/main/commentary_backend_MANUAL.md)の整備
-* 紹介動画の作成
-* 【没】Logging errorが出力される
-  * 例えば「ü」のような環境依存文字が含まれているメッセージがmtgatrackerから届いた際に、出力しようとしてエラーになる。<br />文字コード周りは鬼門なので修正しない。
 
 ## version 1.2.0～
 * 実況内容の追加（都度）
@@ -252,3 +232,24 @@ TODO
 * speakAlone, speakOpponentOnlyのテスト
   * 【済】禁忌の調査で悲哀の徘徊者を生け贄に捧げた時にしゃべらない
   * 【済】禁忌の調査でのドロー時にしゃべらない
+
+## version 1.1.1
+
+* 【没】VOICEROID2だとピッチ調整パラメータが初期化されてしまう？<br />→SeikaSay2が、保存されたボイスプリセットの設定値ではなく、製品スキャン時の設定値に戻す。
+* 【済】speaker.jsonにピッチ調整パラメータのみのオブジェクトを追加して、speakオブジェクトの値として保持するようにする
+* 【済】SeikaSey2.exeのオプションに対応
+  * CeVIOのalpha値とかoverBannerとかはテストしてない。する気もない。
+* 起動時にconfig.jsonをGUIで編集できるようにする
+  * [[設定画面]]
+  * 参考：[【Python】tkinterを使ったGUIアプリケーションの作成方法 | OFFICE54](https://office54.net/python/tkinter/tkinter-how-to-use)
+  * 参考：[【Python tkinter】ドロップダウンリスト（プルダウン）を表示：Comboboxウィジェット | OFFICE54](https://python.keicode.com/advanced/tkinter-widget-combobox.php)
+  * 参考：[【Python Tkinter】Button（ボタン）の使い方：オプション引数一覧（サイズ・配置・外観） | OFFICE54](https://office54.net/python/tkinter/python-tkinter-button)
+  * 参考：[Tkinter 入門: 2. Widget を配置しよう](https://www.shido.info/py/tkinter2.html)
+  * 参考：[ドロップダウンリストの作成【python tkinter sqlite3で家計簿を作る】 - memopy](https://memopy.hatenadiary.jp/entry/2017/06/01/231206)
+* 実況内容の追加（都度）
+  * 墓地送り時のreason: (SBA_Deathtouch)の追加
+  * 墓地送り時のreason: (Put)の追加
+* [マニュアル](https://github.com/poslogithub/binary-dist/blob/main/commentary_backend_MANUAL.md)の整備
+* 紹介動画の作成
+* 【没】Logging errorが出力される
+  * 例えば「ü」のような環境依存文字が含まれているメッセージがmtgatrackerから届いた際に、出力しようとしてエラーになる。<br />文字コード周りは鬼門なので修正しない。
