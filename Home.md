@@ -4,6 +4,7 @@
 ## version 1.2.0
 
 * [[設定画面]]からxxxx.jsonファイルを編集するウィンドウを表示できるようにする。
+  * 参考：[【Python/tkinter】新しいウィンドウを開く(モーダル、モードレスダイアログ) | イメージングソリューション](https://imagingsolution.net/program/python/tkinter/create_windows_modal_modeless/)
 
 ## version 1.2.0～
 
