@@ -1,9 +1,12 @@
-[[SeikaSay2クラスの構造]]
-
 # TODOリスト
 
 
+## version 1.2.0
+
+* [[設定画面]]からxxxx.jsonファイルを編集するウィンドウを表示できるようにする。
+
 ## version 1.2.0～
+
 * 実況内容の追加（都度）
   * 例えばレジェンド・ルールによる墓地送りはしゃべらないはずなのでしゃべるようにする
   * 占術やサーチはそもそもMTGAのログに含まれているか不明なので望み薄
@@ -11,7 +14,7 @@
   * {cid}.jsonにfileキーを追加して実行させる、実行アプリケーションはOSで選んでくれ
 * speaker.jsonでidx=1, 2を非必須とする
 * 多言語対応
-  * mtgatracker_backendにconfig.jsonを作成することになる
+  * mtgatracker_backendにconfig.jsonを作成することになる<br />→mtgaのインスタンス作成時の引数でよくない？
     * ついでに待ち受けポート番号とかも指定できるようにする
 * ゲーム中以外の実況
   * パックを剥いたり
@@ -247,8 +250,8 @@ TODO
   * 参考：[Tkinter 入門: 2. Widget を配置しよう](https://www.shido.info/py/tkinter2.html)
   * 参考：[ドロップダウンリストの作成【python tkinter sqlite3で家計簿を作る】 - memopy](https://memopy.hatenadiary.jp/entry/2017/06/01/231206)
 * 実況内容の追加（都度）
-  * 墓地送り時のreason: (SBA_Deathtouch)の追加
-  * 墓地送り時のreason: (Put)の追加
+  * 【済】墓地送り時のreason: (SBA_Deathtouch)の追加
+  * 【済】墓地送り時のreason: (Put)の追加
 * [マニュアル](https://github.com/poslogithub/binary-dist/blob/main/commentary_backend_MANUAL.md)の整備
 * 紹介動画の作成
 * 【没】Logging errorが出力される
