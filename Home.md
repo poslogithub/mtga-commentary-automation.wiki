@@ -5,6 +5,8 @@
 
 * [[設定画面]]からxxxx.jsonファイルを編集するウィンドウを表示できるようにする。
   * 参考：[【Python/tkinter】新しいウィンドウを開く(モーダル、モードレスダイアログ) | イメージングソリューション](https://imagingsolution.net/program/python/tkinter/create_windows_modal_modeless/)
+  * GUIとWebSocketクライアントを並列するには？
+    * 参考[Using python websocket client with tkinter - Stack Overflow](https://stackoverflow.com/questions/32133159/using-python-websocket-client-with-tkinter)
 
 ## version 1.2.0～
 
