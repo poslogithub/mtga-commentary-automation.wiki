@@ -79,6 +79,13 @@
   * " casts "
   * { "text": `カード名`, "type": `hero/opponent` }
 
+### `counters`
+
+* （共通）呪文による打ち消し（主体：打ち消し呪文のオーナー）
+  * { "text": `カード名`, "type": `hero/opponent` }
+  * " casts "
+  * { "text": `カード名`, "type": `opponent/hero` }
+
 ### `draws`
 
 * （対戦相手）ドロー（主体：対戦相手）
@@ -121,8 +128,10 @@
     * "(Discard)"
     * "(Destroy)"
     * "(Mill)"
+    * "(Put)"
     * "(Sacrifice)"
     * "(SBA_Damage)"
+    * "(SBA_Deathtouch)"
     * "(SBA_UnattachedAura)"
     * "(SBA_ZeroToughness)"
       * SBAは状況起因処理（State-Based Action）の略
@@ -191,7 +200,17 @@
 
 ### `: `
 
-TODO
+* （対戦相手）呪文によるドロー（主体：対戦相手）
+  * { "text": `カード名`, "type": "opponent" }
+  * ": "
+  * { "text": `screenName`, "type": "opponent" }
+  * " draws "
+* （自分）能力によるドロー（主体：自分）
+  * { "text": `カード名1`, "type": "hero" }
+  * ": "
+  * { "text": `screenName`, "type": "hero" }
+  * " draws "
+  * { "text": `カード名2`, "type": "hero" }
 
 ### 備考
 
