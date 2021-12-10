@@ -1,15 +1,9 @@
 # TODOリスト
 
-
-## version 1.2.0
-
-* [[設定画面]]からxxxx.jsonファイルを編集するウィンドウを表示できるようにする。
-  * 参考：[【Python/tkinter】新しいウィンドウを開く(モーダル、モードレスダイアログ) | イメージングソリューション](https://imagingsolution.net/program/python/tkinter/create_windows_modal_modeless/)
-  * GUIとWebSocketクライアントを並列するには？
-    * 参考：[Using python websocket client with tkinter - Stack Overflow](https://stackoverflow.com/questions/32133159/using-python-websocket-client-with-tkinter)
-
 ## version 1.2.0～
 
+* カード名から<.*>を除去する（アルケミー対応）
+* 実況内容をファイルに書き出す
 * 実況内容の追加（都度）
   * 例えばレジェンド・ルールによる墓地送りはしゃべらないはずなのでしゃべるようにする
   * 占術やサーチはそもそもMTGAのログに含まれているか不明なので望み薄
@@ -279,3 +273,10 @@
 * 紹介動画の作成
 * 【没】Logging errorが出力される
   * 例えば「ü」のような環境依存文字が含まれているメッセージがmtgatrackerから届いた際に、出力しようとしてエラーになる。<br />文字コード周りは鬼門なので修正しない。
+
+## version 1.2.0
+
+* 【済】[[設定画面]]からxxxx.jsonファイルを編集するウィンドウを表示できるようにする。
+  * 参考：[【Python/tkinter】新しいウィンドウを開く(モーダル、モードレスダイアログ) | イメージングソリューション](https://imagingsolution.net/program/python/tkinter/create_windows_modal_modeless/)
+  * GUIとWebSocketクライアントを並列するには？
+    * 参考：[Using python websocket client with tkinter - Stack Overflow](https://stackoverflow.com/questions/32133159/using-python-websocket-client-with-tkinter)
