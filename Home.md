@@ -1,8 +1,7 @@
 # TODOリスト
 
-## version 1.2.0～
+## version 1.2.1～
 
-* カード名から<.*>を除去する（アルケミー対応）
 * 実況内容をファイルに書き出す
 * 実況内容の追加（都度）
   * 例えばレジェンド・ルールによる墓地送りはしゃべらないはずなのでしゃべるようにする
@@ -280,3 +279,7 @@
   * 参考：[【Python/tkinter】新しいウィンドウを開く(モーダル、モードレスダイアログ) | イメージングソリューション](https://imagingsolution.net/program/python/tkinter/create_windows_modal_modeless/)
   * GUIとWebSocketクライアントを並列するには？
     * 参考：[Using python websocket client with tkinter - Stack Overflow](https://stackoverflow.com/questions/32133159/using-python-websocket-client-with-tkinter)
+
+## version 1.2.1
+
+* カード名から<.*>を除去する（アルケミー対応）
