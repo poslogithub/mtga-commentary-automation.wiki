@@ -1,0 +1,1 @@
+pyinstaller.exe --clean --noconfirm commentary_backend.spec
