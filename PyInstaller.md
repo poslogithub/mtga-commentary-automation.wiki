@@ -1,1 +1,1 @@
-pyinstaller.exe --clean --noconfirm commentary_backend.spec
+`pyinstaller.exe --clean --noconfirm commentary_backend.spec`
