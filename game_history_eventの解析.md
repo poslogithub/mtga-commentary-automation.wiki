@@ -63,4 +63,4 @@ mtgatracker_backendの`parser.py`で`queue_obj`として`'game_history_event'`�
     * " won!"
       * ゲーム終了時
 * parse_match_playing
-  * 対戦開始時
+  * 対戦開始時<br />最近出ていない？
